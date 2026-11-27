@@ -1,0 +1,40 @@
+@PMS_HostAddress = http://localhost:5145
+
+### List all products
+GET {{PMS_HostAddress}}/api/products
+Accept: application/json
+
+### Filter products by search & category
+GET {{PMS_HostAddress}}/api/products?search=keyboard&category=Electronics
+Accept: application/json
+
+### Get a single product by ID
+GET {{PMS_HostAddress}}/api/products/1
+Accept: application/json
+
+### Create a new product (returns 201 Created and Location header)
+POST {{PMS_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic 2.4GHz mouse with silent clicks",
+  "category": "Accessories",
+  "price": 24.99,
+  "stockQuantity": 30
+}
+
+### Update an existing product (returns 204 No Content)
+PUT {{PMS_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard",
+  "description": "Compact 75% tactile wireless keyboard (Updated)",
+  "category": "Electronics",
+  "price": 84.99,
+  "stockQuantity": 20
+}
+
+### Delete a product (returns 204 No Content)
+DELETE {{PMS_HostAddress}}/api/products/1
